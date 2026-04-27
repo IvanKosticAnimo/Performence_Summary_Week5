@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Performance Summary Report</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif; background: #ffffff; color: #1a1a2e; font-size: 14px; line-height: 1.7; }
+.wrapper { max-width: 940px; margin: 0 auto; padding: 48px 40px 60px; }
+
+h1 { font-size: 28px; font-weight: 700; color: #1a1a2e; margin-bottom: 4px; }
+.subtitle { font-size: 14px; color: #555; margin-bottom: 32px; }
+
+h2 { font-size: 20px; font-weight: 700; color: #1a1a2e; margin: 36px 0 16px; }
+h3 { font-size: 16px; font-weight: 600; color: #1a1a2e; margin: 24px 0 12px; }
+
+p { margin-bottom: 14px; color: #333; font-size: 14px; line-height: 1.75; }
+ul { margin: 10px 0 18px 24px; }
+li { margin-bottom: 10px; color: #333; font-size: 14px; line-height: 1.7; }
+li ul { margin-top: 6px; margin-bottom: 6px; }
+li ul li { font-style: italic; color: #555; font-size: 13px; }
+
+mark { background: #fff59d; padding: 1px 4px; border-radius: 2px; }
+
+.chart-container { border: 1px solid #e0e0e0; border-radius: 6px; padding: 24px 32px 24px 24px; margin: 20px 0; background: #fff; overflow: visible; }
+.chart-wrap { position: relative; height: 300px; padding-right: 12px; }
+.chart-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 20px 0; }
+.chart-row .chart-container { margin: 0; }
+
+.summary-table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 13px; }
+.summary-table th { background: #f5f5f5; border: 1px solid #ddd; padding: 10px 14px; text-align: left; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.5px; }
+.summary-table td { border: 1px solid #ddd; padding: 9px 14px; }
+.summary-table tr:nth-child(even) td { background: #fafafa; }
+.summary-table .highlight td { font-weight: 700; background: #f0f0f0; }
+.td-right { text-align: right; }
+.up { color: #2d6a4f; font-weight: 600; }
+.down { color: #c1121f; font-weight: 600; }
+
+.port-color { color: #800020; font-weight: 600; }
+.city-color { color: #2563eb; font-weight: 600; }
+
+.confidential { font-size: 11px; color: #999; text-transform: uppercase; letter-spacing: 1.5px; margin-top: 40px; padding-top: 16px; border-top: 1px solid #eee; text-align: center; }
+
+.actions-list { counter-reset: action; list-style: none; margin-left: 0; padding-left: 0; }
+.actions-list li { counter-increment: action; margin-bottom: 14px; padding-left: 32px; position: relative; }
+.actions-list li::before { content: counter(action) "."; position: absolute; left: 0; font-weight: 700; color: #800020; font-size: 15px; }
+
+@media print {
+  body { background: white; }
+  .wrapper { padding: 24px; max-width: 100%; }
+  .chart-container { page-break-inside: avoid; padding: 20px 36px 20px 20px; overflow: visible; }
+  .chart-wrap { padding-right: 16px; }
+  h2 { page-break-after: avoid; }
+}
+
+</style>
+</head>
+<body>
+<div class="wrapper">
+<h1>Performance Summary Report</h1>
+<div class="subtitle">Week Ending 26 April 2026  |  Reporting Period: 20 April - 26 April 2026  |  Week 5 of Reporting</div>
+
+
+<h2>Summary Metrics</h2>
+<table class="summary-table">
+<tr><th>Metric</th><th class="td-right">Value</th><th class="td-right">WoW Change</th></tr>
+<tr><td>Gross Gaming Revenue</td><td class="td-right"><strong>$84,676</strong></td><td class="td-right down">-22.6%</td></tr>
+<tr><td>Total Wagered</td><td class="td-right"><strong>$1.55M</strong></td><td class="td-right down">-10.9%</td></tr>
+<tr><td>GGR Margin</td><td class="td-right"><strong>5.46%</strong></td><td class="td-right down">-0.83pp</td></tr>
+<tr><td>Total Rounds Played</td><td class="td-right"><strong>41,783</strong></td><td class="td-right down">-4.8%</td></tr>
+<tr><td>Active Player-Hours</td><td class="td-right"><strong>931</strong></td><td class="td-right down">-14.6%</td></tr>
+<tr><td>Avg Session Length</td><td class="td-right"><strong>7.9 mins</strong></td><td class="td-right down">-1.2%</td></tr>
+</table>
+
+<h2>1. Executive Commentary</h2>
+<p>
+The week ending 26 April 2026 delivered <mark>$84,676 GGR</mark>, a <strong>-22.6% decline</strong>
+on the prior week's record-breaking $109,365. While the headline figure shows a substantial drop,
+this should be understood in context: Week 4 was the strongest week of the entire reporting period,
+boosted by a concentrated cluster of high-stake Port Roulette sessions on Tuesday 14 April. Week 5
+GGR of $84,676 is in line with the 5-week running average of <mark>$86,299/week</mark>, suggesting
+this represents a return to baseline rather than structural deterioration.
+</p>
+<p>
+Total cumulative GGR across the five-week reporting period now stands at <mark>$431,494</mark>
+on $11.57M wagered, with a cumulative portfolio margin of 3.73%. GGR margin held at a healthy
+<mark>5.46%</mark> this week (-0.83pp WoW) - still meaningfully above the 5-week average and the
+second-highest weekly margin recorded.
+</p>
+<p>
+<strong>Saturday 25 April was the standout day at $31,829 GGR</strong>, accounting for 38% of
+the entire week's GGR on its own. Port Roulette on Saturday delivered $26,088 - the single largest
+daily Port contribution since Week 4's Tuesday peak. <strong>Friday 24 April was the only loss-making
+day at -$2,514 GGR</strong>, driven entirely by adverse Port Roulette outcomes (-$7,502) which were
+only partially offset by a positive City Roulette contribution ($4,987).
+</p>
+<p>
+<span class="port-color">Port Roulette</span> remained the dominant revenue driver at $63,696 GGR
+(75.2% of total, up from 67.3% in Week 4) on $1.13M wagered. <span class="city-color">City Roulette</span>
+declined sharply to $20,980 GGR (-42.3% WoW) on a 4.96% margin - its weakest week since reporting began.
+</p>
+
+<h2>2. Alerts and Watch Items</h2>
+<ul>
+<li><strong>City Roulette underperformed materially.</strong> GGR of $20,980 (-42.3% WoW) on margin of 4.96% (-1.55pp WoW) represents the weakest City Roulette week in the reporting period. Player-hours fell -11.0% and wagered volume fell -24.2%. While margin remains above City's 5-week average, the magnitude of the decline warrants investigation - is this variance, or is something operational driving reduced engagement?</li>
+<li><strong>Port Roulette concentration risk persists.</strong> Tuesday 21 April 5pm produced a single hour with <mark>$89,243 wagered by 8 players</mark> on Port Roulette - the largest single-hour wagering event of the week. Outcome was effectively flat (-$71 GGR), but the concentration is a continuation of the pattern flagged in Week 4. Multiple single-player rows wagered $30K-$40K+ across the week (notably Friday 24 April 1pm: $40K wagered by 1 player, Thursday 23 April 7am: $34K wagered by 1 player).</li>
+<li><strong>Friday weakness pattern is now consistent.</strong> Friday 24 April was the third consecutive Friday loss-making day in the reporting period (also Friday 27 March in W1, Friday 3 April in W2). Three of five Fridays now negative or near-zero. This is no longer plausibly variance - operational factors specific to Fridays warrant investigation.</li>
+<li><strong>Active player-hours continued to decline</strong> for the third consecutive week (W3: 1,091 → W4: 1,090 → W5: 931, -14.6% WoW). The portfolio is increasingly dependent on a narrower, higher-stake player base. Cumulative player-hours are now -91% vs Week 1, sustaining the structural concentration trend.</li>
+</ul>
+
+<h2>3. Performance by Game</h2>
+<table class="summary-table">
+<tr><th>Metric</th><th class="td-right port-color">Port Roulette</th><th class="td-right">WoW</th><th class="td-right city-color">City Roulette</th><th class="td-right">WoW</th></tr>
+<tr><td>GGR</td><td class="td-right">$63,696</td><td class="td-right down">-12.7%</td><td class="td-right">$20,980</td><td class="td-right down">-42.3%</td></tr>
+<tr><td>GGR Share</td><td class="td-right">75.2%</td><td class="td-right">-</td><td class="td-right">24.8%</td><td class="td-right">-</td></tr>
+<tr><td>Total Wagered</td><td class="td-right">$1.13M</td><td class="td-right down">-4.6%</td><td class="td-right">$423K</td><td class="td-right down">-24.2%</td></tr>
+<tr><td>Margin</td><td class="td-right">5.66%</td><td class="td-right down">-0.52pp</td><td class="td-right">4.96%</td><td class="td-right down">-1.55pp</td></tr>
+<tr><td>RTP</td><td class="td-right">94.34%</td><td class="td-right">-</td><td class="td-right">95.04%</td><td class="td-right">-</td></tr>
+<tr><td>Rounds</td><td class="td-right">23,683</td><td class="td-right down">-8.9%</td><td class="td-right">18,100</td><td class="td-right up">+1.3%</td></tr>
+<tr><td>Player-Hours</td><td class="td-right">415</td><td class="td-right up">+1.2%</td><td class="td-right">516</td><td class="td-right down">-11.0%</td></tr>
+<tr><td>Avg Session</td><td class="td-right">8.1 mins</td><td class="td-right up">+1.2%</td><td class="td-right">7.8 mins</td><td class="td-right down">-2.5%</td></tr>
+</table>
+
+<h2>4. Day-of-Week GGR Performance</h2>
+<div class="chart-container">
+<div class="chart-wrap"><canvas id="dowChart"></canvas></div>
+</div>
+
+<table class="summary-table">
+<tr><th>Day</th><th class="td-right">GGR</th><th class="td-right">Rounds</th><th class="td-right">Wagered</th></tr>
+<tr><td>Mon 20 Apr</td><td class="td-right">$11,102</td><td class="td-right">6,604</td><td class="td-right">$167,666</td></tr>
+<tr><td>Tue 21 Apr</td><td class="td-right">$15,835</td><td class="td-right">5,627</td><td class="td-right">$270,229</td></tr>
+<tr><td>Wed 22 Apr</td><td class="td-right">$5,235</td><td class="td-right">6,215</td><td class="td-right">$163,664</td></tr>
+<tr><td>Thu 23 Apr</td><td class="td-right">$15,134</td><td class="td-right">5,766</td><td class="td-right">$237,985</td></tr>
+<tr><td>Fri 24 Apr</td><td class="td-right down">-$2,514</td><td class="td-right">6,232</td><td class="td-right">$353,558</td></tr>
+<tr><td>Sat 25 Apr</td><td class="td-right up">$31,829</td><td class="td-right">6,183</td><td class="td-right">$262,348</td></tr>
+<tr><td>Sun 26 Apr</td><td class="td-right">$8,056</td><td class="td-right">5,156</td><td class="td-right">$94,144</td></tr>
+</table>
+
+<h2>5. Hourly Activity Pattern</h2>
+<div class="chart-container">
+<div class="chart-wrap"><canvas id="hourlyChart"></canvas></div>
+</div>
+
+<p>
+Port Roulette wagering is heavily concentrated in two windows this week: a morning peak around 6am-9am
+(consistent with prior weeks' high-roller patterns) and a pronounced spike at 5pm-6pm UTC driven by
+Tuesday's $89K single-hour event. City Roulette continues its flatter distribution with an early-morning
+peak (3am-4am), reflecting its broader, lower-stakes player base.
+</p>
+
+<h2>6. GGR by Game by Day</h2>
+<p>
+Port Roulette delivered both the week's best day (Saturday at +$26,088) and worst day (Friday at -$7,502).
+City Roulette ran negative only on Monday (-$71) but had an unusually quiet week overall with multiple
+sub-$2K days. The single-day variance pattern continues to dominate weekly outcomes.
+</p>
+<table class="summary-table">
+<tr><th>Date</th><th class="td-right city-color">City Roulette</th><th class="td-right port-color">Port Roulette</th><th class="td-right">Daily Total</th></tr>
+<tr><td>Mon 20 Apr</td><td class="td-right down">-$71</td><td class="td-right">$11,173</td><td class="td-right"><strong>$11,102</strong></td></tr>
+<tr><td>Tue 21 Apr</td><td class="td-right">$7,014</td><td class="td-right">$8,821</td><td class="td-right"><strong>$15,835</strong></td></tr>
+<tr><td>Wed 22 Apr</td><td class="td-right">$1,516</td><td class="td-right">$3,719</td><td class="td-right"><strong>$5,235</strong></td></tr>
+<tr><td>Thu 23 Apr</td><td class="td-right">$771</td><td class="td-right up">$14,363</td><td class="td-right up"><strong>$15,134</strong></td></tr>
+<tr><td>Fri 24 Apr</td><td class="td-right">$4,987</td><td class="td-right down">-$7,502</td><td class="td-right down"><strong>-$2,514</strong></td></tr>
+<tr><td>Sat 25 Apr</td><td class="td-right">$5,741</td><td class="td-right up">$26,088</td><td class="td-right up"><strong>$31,829</strong></td></tr>
+<tr><td>Sun 26 Apr</td><td class="td-right">$1,022</td><td class="td-right">$7,033</td><td class="td-right"><strong>$8,056</strong></td></tr>
+<tr class="highlight"><td>Week Total</td><td class="td-right">$20,980</td><td class="td-right">$63,696</td><td class="td-right"><strong>$84,676</strong></td></tr>
+</table>
+
+<div class="chart-container">
+<div class="chart-wrap"><canvas id="gameByDayChart"></canvas></div>
+</div>
+
+<h2>7. Notable High-Value Events</h2>
+<p>
+Three concentrated wagering events shaped the week's outcome and warrant session-level review under
+the high-roller monitoring protocol.
+</p>
+
+<h3>Tuesday 21 April 5pm - Port Roulette $89K Single-Hour Event</h3>
+<p>
+A single recorded hour on Port Roulette wagered <mark>$89,243 with 8 players</mark>, won back $89,314
+for a net -$71 GGR. This is the largest single-hour wagering event of Week 5 and approaches the W4
+high-water mark. At ~$11K average exposure per player, this is consistent with a small group of
+high-stake players. The near-flat outcome reflects player-favourable variance rather than structural risk.
+</p>
+
+<h3>Friday 24 April 1pm - Adverse Port Roulette Cluster</h3>
+<p>
+Friday's -$2,514 day was driven primarily by two consecutive Port Roulette hours at 1pm:
+</p>
+<table class="summary-table">
+<tr><th>Hour</th><th>Game</th><th class="td-right">Wagered</th><th class="td-right">Won by Players</th><th class="td-right">GGR</th><th class="td-right">Players</th></tr>
+<tr><td>1pm-2pm</td><td class="port-color">Port Roulette</td><td class="td-right">$40,135</td><td class="td-right">$47,806</td><td class="td-right down"><strong>-$7,671</strong></td><td class="td-right">1</td></tr>
+<tr><td>1pm-2pm</td><td class="port-color">Port Roulette</td><td class="td-right">$29,207</td><td class="td-right">$39,376</td><td class="td-right down"><strong>-$10,169</strong></td><td class="td-right">10</td></tr>
+<tr class="highlight"><td colspan="2">Net 1pm hour</td><td class="td-right">$69,342</td><td class="td-right">$87,182</td><td class="td-right down">-$17,840</td><td class="td-right">-</td></tr>
+</table>
+<p>
+The single-player $40K wagering session is consistent with the high-roller concentration pattern
+flagged in prior weeks. Outcome was player-favourable (~16% loss to house), driving most of Friday's
+negative GGR.
+</p>
+
+<h3>Saturday 25 April 6am - Port Roulette $43K Single-Hour</h3>
+<p>
+Saturday's strong day was anchored by a single Port Roulette hour at 6am: <mark>$42,963 wagered by
+2 players, +$7,104 GGR</mark>. The session-level concentration here (just 2 players accounting for
+this volume) reinforces the importance of the high-roller monitoring protocol that has now been
+recommended in every report since Week 1.
+</p>
+
+<h2>8. Player Engagement Metrics</h2>
+<table class="summary-table">
+<tr><th>Game</th><th class="td-right">Conversion Rate</th><th class="td-right">Bounce Rate</th><th class="td-right">Avg Session</th><th class="td-right">Player-Hours</th><th class="td-right">WoW</th></tr>
+<tr><td class="port-color">Port Roulette</td><td class="td-right">65.3%</td><td class="td-right">34.7%</td><td class="td-right">8.1 mins</td><td class="td-right">415</td><td class="td-right up">+1.2%</td></tr>
+<tr><td class="city-color">City Roulette</td><td class="td-right">50.7%</td><td class="td-right">49.3%</td><td class="td-right">7.8 mins</td><td class="td-right">516</td><td class="td-right down">-11.0%</td></tr>
+<tr class="highlight"><td>Portfolio Average</td><td class="td-right">57.1%</td><td class="td-right">42.9%</td><td class="td-right">7.9 mins</td><td class="td-right">931</td><td class="td-right down">-14.6%</td></tr>
+</table>
+<p>
+Conversion rate softened to 57.1% (-2.8pp WoW), the first decline after four consecutive weeks of
+improvement. Still 5.3pp above the Week 1 baseline of 51.8%. Worth tracking whether this is variance
+or the start of a reversal in the conversion trend.
+</p>
+
+<h3>Top Operators</h3>
+<table class="summary-table">
+<tr><th>#</th><th>Operator</th><th class="td-right">GGR</th><th class="td-right">GGR Share</th><th class="td-right">Wagered</th><th class="td-right">Rounds</th></tr>
+<tr><td>1</td><td><strong>Stake.us</strong></td><td class="td-right up">$42,249</td><td class="td-right">49.9%</td><td class="td-right">$792,007</td><td class="td-right">18,940</td></tr>
+<tr><td>2</td><td><strong>HUB B2B (EU)</strong></td><td class="td-right up">$22,236</td><td class="td-right">26.3%</td><td class="td-right">$458,575</td><td class="td-right">6,974</td></tr>
+<tr><td>3</td><td><strong>Stake.com</strong></td><td class="td-right up">$19,856</td><td class="td-right">23.4%</td><td class="td-right">$298,388</td><td class="td-right">15,363</td></tr>
+<tr><td>4</td><td><strong>HUB B2B (Asia)</strong></td><td class="td-right up">$326</td><td class="td-right">0.4%</td><td class="td-right">$594</td><td class="td-right">504</td></tr>
+</table>
+<p>
+Stake.us reasserted dominance this week at 49.9% of portfolio GGR (up from ~26% in Week 4), reversing
+the recent trend toward HUB B2B (EU) leadership. Combined Stake (com + us) share of 73.3% represents
+a significant re-concentration that warrants commercial team attention.
+</p>
+
+<h3>Top Sub-Partners</h3>
+<table class="summary-table">
+<tr><th>#</th><th>Sub-Partner</th><th>Operator Hub</th><th class="td-right">GGR</th><th class="td-right">GGR Share</th><th class="td-right">Wagered</th></tr>
+<tr><td>1</td><td><strong>Stake.us</strong></td><td>Stake.us</td><td class="td-right up">$42,249</td><td class="td-right">49.9%</td><td class="td-right">$792,007</td></tr>
+<tr><td>2</td><td><strong>Stake.com</strong></td><td>Stake.com</td><td class="td-right up">$19,856</td><td class="td-right">23.4%</td><td class="td-right">$298,388</td></tr>
+<tr><td>3</td><td><strong>Betninja</strong></td><td>HUB B2B (EU)</td><td class="td-right up">$16,232</td><td class="td-right">19.2%</td><td class="td-right">$385,813</td></tr>
+<tr><td>4</td><td><strong>Soft2Bet</strong></td><td>HUB B2B (EU)</td><td class="td-right">$2,113</td><td class="td-right">2.5%</td><td class="td-right">$31,555</td></tr>
+<tr><td>5</td><td><strong>Leon EU</strong></td><td>HUB B2B (EU)</td><td class="td-right">$1,212</td><td class="td-right">1.4%</td><td class="td-right">$1,264</td></tr>
+<tr><td>6</td><td><strong>Cryptorino</strong></td><td>HUB B2B (EU)</td><td class="td-right">$776</td><td class="td-right">0.9%</td><td class="td-right">$3,664</td></tr>
+<tr><td>7</td><td><strong>Instaspin</strong></td><td>HUB B2B (EU)</td><td class="td-right">$745</td><td class="td-right">0.9%</td><td class="td-right">$2,065</td></tr>
+<tr><td>8</td><td><strong>Winnerisland</strong></td><td>HUB B2B (EU)</td><td class="td-right">$506</td><td class="td-right">0.6%</td><td class="td-right">$3,771</td></tr>
+<tr><td>9</td><td><strong>csgo500.com</strong></td><td>HUB B2B (EU)</td><td class="td-right">$361</td><td class="td-right">0.4%</td><td class="td-right">$7,544</td></tr>
+<tr><td>10</td><td><strong>VERAJOHN</strong></td><td>HUB B2B (Asia)</td><td class="td-right">$304</td><td class="td-right">0.4%</td><td class="td-right">$415</td></tr>
+</table>
+<p>
+Betninja contribution moderated to 19.2% (down from 42% in Week 4), partially offset by stronger Stake
+performance. The top 3 sub-partners (Stake.us, Stake.com, Betninja) account for 92.5% of weekly GGR -
+concentration remains elevated. The longer tail (positions 4-10) collectively contributed only $6,217
+this week (~7% of total).
+</p>
+
+<h2>9. 5-Week Rolling Summary</h2>
+<div class="chart-container">
+<div class="chart-wrap"><canvas id="rollingChart"></canvas></div>
+</div>
+
+<table class="summary-table">
+<tr><th>Metric</th><th class="td-right">Week 1</th><th class="td-right">Week 2</th><th class="td-right">Week 3</th><th class="td-right">Week 4</th><th class="td-right">Week 5</th><th class="td-right">Cumulative</th></tr>
+<tr><td>GGR</td><td class="td-right">$84,777</td><td class="td-right">$73,480</td><td class="td-right">$79,196</td><td class="td-right">$109,365</td><td class="td-right">$84,676</td><td class="td-right"><strong>$431,494</strong></td></tr>
+<tr><td>Total Wagered</td><td class="td-right">$3.69M</td><td class="td-right">$1.83M</td><td class="td-right">$2.76M</td><td class="td-right">$1.74M</td><td class="td-right">$1.55M</td><td class="td-right"><strong>$11.57M</strong></td></tr>
+<tr><td>GGR Margin</td><td class="td-right">2.30%</td><td class="td-right">4.01%</td><td class="td-right">2.87%</td><td class="td-right">6.29%</td><td class="td-right">5.46%</td><td class="td-right"><strong>3.73%</strong></td></tr>
+<tr><td>Rounds</td><td class="td-right">21,316</td><td class="td-right">25,682</td><td class="td-right">24,484</td><td class="td-right">43,875</td><td class="td-right">41,783</td><td class="td-right"><strong>157,140</strong></td></tr>
+<tr><td>Conversion Rate</td><td class="td-right">51.8%</td><td class="td-right">53.1%</td><td class="td-right">55.3%</td><td class="td-right">59.9%</td><td class="td-right">57.1%</td><td class="td-right"><strong>55.4%</strong></td></tr>
+</table>
+<p>
+Across the five-week period, GGR has averaged $86,299/week with a cumulative 3.73% portfolio margin.
+The trajectory shows: (1) GGR margin has stabilised in a healthier 5-6% range over the last two weeks
+versus the more variable 2-4% in Weeks 1-3, (2) Port Roulette dominance has grown from 54% in Week 1
+to 75% in Week 5, (3) total wagered has trended downward as the high-volume single-day events of early
+weeks have not recurred, and (4) conversion rate has improved overall (51.8% → 57.1%) but showed its
+first decline this week.
+</p>
+
+<h2>10. Recommended Actions</h2>
+<ol class="actions-list">
+<li><strong>High-value session investigation:</strong> Pull session-level detail from the RGS for (a) Tuesday 21 April 5pm Port Roulette ($89K wagered, 8 players), (b) Friday 24 April 1pm Port Roulette ($40K single-player session), and (c) Saturday 25 April 6am Port Roulette ($43K, 2 players). Confirm stake limits adhered to and assess responsible gambling obligations.</li>
+<li><strong>Investigate City Roulette underperformance:</strong> -42.3% GGR WoW with margin compression to 4.96% is the weakest City week in the reporting period. Review for any operational changes (table limits, lobby placement, promotional activity) that may have driven reduced engagement. If no operational driver, treat as variance and continue monitoring.</li>
+<li><strong>Friday weakness pattern - prioritise investigation:</strong> Three of five reporting Fridays now loss-making or near-zero. This pattern is now too consistent to attribute to variance. Operational review should examine: VIP host coverage on Fridays, Friday-specific player mix (any major sub-partner with a Friday-skewed pattern?), promotional cadence, and whether Friday outcomes are concentrated in specific player IDs.</li>
+<li><strong>Address ongoing player-hours decline:</strong> Three consecutive weeks of declining active player-hours (1,091 → 1,090 → 931). Cumulative player-hours -91% vs Week 1 baseline. Acquisition and retention initiatives should be prioritised before this becomes structurally entrenched.</li>
+<li><strong>Activate high-roller alerting (fifth reminder):</strong> Single-hour wagering above $40K-$90K has now occurred in every reporting week. Implementation of real-time session-level alerts at $50K/hour threshold should be treated as overdue and prioritised for Week 6.</li>
+<li><strong>Stake re-concentration commercial review:</strong> Stake combined share rose to 73.3% this week (up from ~52% in Week 4). While Stake remains a strategically important commercial relationship, Board should consider whether the diversification trend toward HUB B2B (EU) operators that emerged in Weeks 3-4 is being sustained, and what this means for forward concentration risk.</li>
+<li><strong>Monitor conversion rate trajectory:</strong> First conversion decline (-2.8pp) after four consecutive weekly improvements. If Week 6 also shows decline, investigate. If isolated, treat as variance.</li>
+</ol>
+
+
+<div class="confidential">Confidential - Board and SLT Distribution Only  |  Generated 27 April 2026</div>
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+
+var dowData = [11102, 15835, 5235, 15134, -2514, 31829, 8056];
+new Chart(document.getElementById('dowChart').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['Mon 20','Tue 21','Wed 22','Thu 23','Fri 24','Sat 25','Sun 26'],
+    datasets: [{
+      label: 'Daily GGR ($)',
+      data: dowData,
+      backgroundColor: dowData.map(function(v) { return v >= 0 ? '#2d6a4f' : '#c1121f'; }),
+      borderRadius: 3, barPercentage: 0.7
+    }]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    layout: { padding: { left: 8, right: 28, top: 8, bottom: 8 } },
+    plugins: { legend: { display: false }, title: { display: true, text: 'Daily GGR - Week 5 (20-26 April 2026)', font: { size: 14, weight: '600' } } },
+    scales: { y: { grid: { color: '#f0f0f0' }, ticks: { callback: function(v) { return '$' + v.toLocaleString(); } } }, x: { grid: { display: false }, ticks: { autoSkip: false, padding: 6 } } }
+  }
+});
+
+new Chart(document.getElementById('hourlyChart').getContext('2d'), {
+  type: 'line',
+  data: {
+    labels: Array.from({length: 24}, function(_, i) { return i + ':00'; }),
+    datasets: [
+      { label: 'Port Roulette', data: [5591,2820,3803,5239,2512,4582,10100,8073,3917,7917,7457,4147,1717,17517,11230,5089,7292,20907,8266,5023,5044,4950,3696,3996], borderColor: '#800020', backgroundColor: 'rgba(128,0,32,0.05)', tension: 0.3, pointRadius: 2, borderWidth: 2, fill: false },
+      { label: 'City Roulette', data: [2284,2294,3624,6550,3287,3388,2780,1629,1510,1643,848,932,4050,2676,2857,2240,2845,1203,1417,2420,2632,2793,2285,2299], borderColor: '#2563eb', backgroundColor: 'rgba(37,99,235,0.05)', tension: 0.3, pointRadius: 2, borderWidth: 2, fill: false }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    layout: { padding: { left: 8, right: 28, top: 8, bottom: 8 } },
+    plugins: { title: { display: true, text: 'Hourly Wagering Pattern - Avg per Day ($)', font: { size: 14, weight: '600' } } },
+    scales: { y: { grid: { color: '#f0f0f0' }, ticks: { callback: function(v) { return '$' + v.toLocaleString(); } } }, x: { grid: { display: false }, ticks: { autoSkip: false, maxRotation: 45, minRotation: 0, padding: 6 } } }
+  }
+});
+
+new Chart(document.getElementById('gameByDayChart').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['Mon 20','Tue 21','Wed 22','Thu 23','Fri 24','Sat 25','Sun 26'],
+    datasets: [
+      { label: 'City Roulette', data: [-71,7014,1516,771,4987,5741,1022], backgroundColor: '#2563eb', borderRadius: 2 },
+      { label: 'Port Roulette', data: [11173,8821,3719,14363,-7502,26088,7033], backgroundColor: '#800020', borderRadius: 2 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    layout: { padding: { left: 8, right: 28, top: 8, bottom: 8 } },
+    plugins: { legend: { position: 'top', labels: { usePointStyle: true, pointStyle: 'rect', padding: 16 } }, title: { display: true, text: 'GGR by Game by Day ($)', font: { size: 14, weight: '600' } } },
+    scales: { x: { stacked: true, grid: { display: false }, ticks: { autoSkip: false, padding: 6 } }, y: { stacked: true, grid: { color: '#f0f0f0' }, ticks: { callback: function(v) { return '$' + (v/1000).toFixed(0) + 'K'; } } } }
+  }
+});
+
+new Chart(document.getElementById('rollingChart').getContext('2d'), {
+  type: 'bar',
+  data: {
+    labels: ['Week 1 (23-29 Mar)', 'Week 2 (30 Mar - 5 Apr)', 'Week 3 (6-12 Apr)', 'Week 4 (13-19 Apr)', 'Week 5 (20-26 Apr)'],
+    datasets: [
+      { label: 'Port Roulette', data: [45742, 48941, 46255, 73000, 63696], backgroundColor: '#800020', borderRadius: 3 },
+      { label: 'City Roulette', data: [39035, 24539, 32941, 36365, 20980], backgroundColor: '#2563eb', borderRadius: 3 }
+    ]
+  },
+  options: {
+    responsive: true, maintainAspectRatio: false,
+    layout: { padding: { left: 8, right: 28, top: 8, bottom: 8 } },
+    plugins: { legend: { position: 'top', labels: { usePointStyle: true, pointStyle: 'rect', padding: 16 } }, title: { display: true, text: 'Weekly GGR by Game ($)', font: { size: 14, weight: '600' } } },
+    scales: { y: { grid: { color: '#f0f0f0' }, ticks: { callback: function(v) { return '$' + v.toLocaleString(); } } }, x: { grid: { display: false }, ticks: { autoSkip: false, padding: 6 } } }
+  }
+});
+
+});
+</script>
+</body>
+</html>
